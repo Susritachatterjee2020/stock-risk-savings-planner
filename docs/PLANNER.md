@@ -7,8 +7,8 @@ Plain rules and a simulation, with no machine learning.
 ## Savings planner
 
 [The fourth notebook](../notebooks/04_savings_planner.ipynb) turns a person's income, spending, debts and goals into a
-plan. `python -m pipeline.planner` prints the plans for the made-up people. To try your own, copy one of them in
-`pipeline/planner.py` and change the numbers.
+plan. `python -m pipeline.savings_planner` prints the plans for the made-up people. To try your own, copy one of them in
+`pipeline/savings_planner.py` and change the numbers.
 
 - **Order of spare money:** one month of essentials, debts above 8% interest, a 3 or 6 month emergency fund, then goals.
 - **Risk level:** the most cautious of three limits: feelings about losses, steadiness of income, and time left.

@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pipeline import risk
-from pipeline.features import add_features
+from pipeline import risk_model as risk
+from pipeline.price_features import add_features
 
 DAYS = pd.bdate_range("2017-01-02", "2024-12-31")
 

@@ -10,8 +10,8 @@ import time
 
 STEPS = [
     ("Download, check and combine prices, economic data and company details", ["pipeline"]),
-    ("Build the clean monthly table for the models", ["pipeline.dataset"]),
-    ("Build the stock risk groups for the app", ["pipeline.risk"]),
+    ("Build the clean monthly table for the models", ["pipeline.monthly_dataset"]),
+    ("Build the stock risk groups for the app", ["pipeline.risk_model"]),
 ]
 REFRESH = ["--refresh", "--refresh-universe", "--refresh-details", "--refresh-macro"]
 

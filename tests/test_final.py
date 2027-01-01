@@ -5,9 +5,9 @@ import pandas as pd
 import pytest
 
 from pipeline import final_test as ft
-from pipeline import risk
-from pipeline.features import add_features
-from pipeline.macro import COLUMNS as MACRO
+from pipeline import risk_model as risk
+from pipeline.price_features import add_features
+from pipeline.economic_data import COLUMNS as MACRO
 
 
 def fake_prices(include_holdout=False):

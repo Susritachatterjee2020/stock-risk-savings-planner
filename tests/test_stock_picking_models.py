@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pipeline.dataset import FEATURES
-from pipeline.models import MODELS, compare, fit_predict, log_experiments, score, walk_forward
+from pipeline.monthly_dataset import FEATURES
+from pipeline.stock_picking_models import MODELS, compare, fit_predict, log_experiments, score, walk_forward
 
 
 def make_data(signal, seed=0):
@@ -53,7 +53,7 @@ def test_walk_forward_trains_only_on_known_results(monkeypatch):
         seen.append((train["date"].max(), test["date"].min()))
         return None, np.linspace(0, 1, len(test))
 
-    monkeypatch.setattr("pipeline.models.fit_predict", spy)
+    monkeypatch.setattr("pipeline.stock_picking_models.fit_predict", spy)
     out = walk_forward(make_data(0), FEATURES, first_year=2018)
     assert sorted(out["year"].unique()) == list(range(2018, 2025))
     assert all(tr.month == 10 and tr.year == te.year - 1 for tr, te in seen)

@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from pipeline import config
-from pipeline import planner as pl
+from pipeline import savings_planner as pl
 
 BLUE, ORANGE, AQUA, GREY = "#257de0", "#f47230", "#00b894", "#666666"
 EXAMPLES = {p.name: p for p in pl.PEOPLE if p is not pl.SAM_TRIMMED}

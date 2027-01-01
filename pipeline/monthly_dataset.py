@@ -9,10 +9,10 @@ import numpy as np
 import pandas as pd
 
 from . import config
-from .download import _replace
-from .features import COLUMNS as PRICE_FEATURES
-from .macro import COLUMNS as MACRO_FEATURES
-from .panel import load_prices
+from .price_download import _replace
+from .price_features import COLUMNS as PRICE_FEATURES
+from .economic_data import COLUMNS as MACRO_FEATURES
+from .price_table import load_prices
 
 VALIDATION_START = "2021-01-01"
 # A second share class of a company already in the list, so almost a copy of its rows

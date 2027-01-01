@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pipeline.dataset import FEATURES, build_dataset, check_dataset
-from pipeline.features import add_features
-from pipeline.macro import COLUMNS as MACRO
+from pipeline.monthly_dataset import FEATURES, build_dataset, check_dataset
+from pipeline.price_features import add_features
+from pipeline.economic_data import COLUMNS as MACRO
 
 
 def make_panel(end="2024-12-31"):

@@ -1,4 +1,4 @@
-"""The one-time test on 2025-2026. The rules are in FINAL_TEST_PLAN.md.
+"""The one-time test on 2025-2026. Its rules were set before any result was seen.
 
 python -m pipeline.final_test --rehearse   same code on 2021-2024, as often as you like
 python -m pipeline.final_test              the real test; refuses to run twice
@@ -10,11 +10,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import config, risk
-from .dataset import build_dataset
-from .panel import load_prices
+from . import config
+from . import risk_model as risk
+from .monthly_dataset import build_dataset
+from .price_table import load_prices
 
-RESULT = config.ROOT / "final_test.json"
+RESULT = config.ROOT / "results/final_test_scores.json"
 METHODS = [risk.LAST_MONTH, risk.LAST_3_MONTHS, risk.FORMULA, risk.LINEAR]
 
 
@@ -94,7 +95,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     if a.explain:
         text = json.dumps(explain(load_prices(include_holdout=True)), indent=1)
-        (config.ROOT / "final_test_explained.json").write_text(text, encoding="utf-8")
+        (config.ROOT / "results/final_test_diagnosis.json").write_text(text, encoding="utf-8")
         print(text)
     else:
         show(evaluate(load_prices(), 2021) if a.rehearse else run_once())

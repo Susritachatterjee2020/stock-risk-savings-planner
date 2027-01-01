@@ -13,7 +13,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from . import config
-from .dataset import FEATURES, MACRO_FEATURES
+from .monthly_dataset import FEATURES, MACRO_FEATURES
 
 TARGET = "beat_index"
 FEATURE_SETS = {
@@ -102,7 +102,7 @@ def walk_forward(data: pd.DataFrame, features: list[str], first_year: int = 2016
     return pd.DataFrame(rows)
 
 
-def log_experiments(results: pd.DataFrame, path: Path = config.ROOT / "experiments.csv") -> pd.DataFrame:
+def log_experiments(results: pd.DataFrame, path: Path = config.ROOT / "results/stock_picking_experiments.csv") -> pd.DataFrame:
     """Keep every experiment, good or bad. Re-running one replaces its row."""
     new = results.assign(settings=[" ".join(repr(make_model(m)).split()) for m in results["model"]],
                          validation="2021-01 to 2024-10", run_on=pd.Timestamp.now().strftime("%Y-%m-%d"))

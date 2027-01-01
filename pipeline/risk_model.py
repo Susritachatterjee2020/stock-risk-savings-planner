@@ -133,7 +133,7 @@ def risk_groups(test: pd.DataFrame, pred: pd.Series) -> pd.DataFrame:
                          "volatility": test[TARGET]})
 
 
-def log_experiments(results: pd.DataFrame, path: Path = config.ROOT / "experiments_risk.csv") -> pd.DataFrame:
+def log_experiments(results: pd.DataFrame, path: Path = config.ROOT / "results/risk_model_experiments.csv") -> pd.DataFrame:
     """Keep every experiment. Re-running one replaces its row."""
     new = results.assign(
         inputs=[" ".join(FITTED.get(m, [BASELINES.get(m, "")])) for m in results["method"]],
@@ -160,7 +160,7 @@ def group_summary(data: pd.DataFrame) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    from .panel import load_prices
+    from .price_table import load_prices
 
     table = group_summary(build_risk_data(pd.read_parquet(config.DATA / "model_data.parquet"), load_prices()))
     table.to_csv(config.DATA / "risk_groups.csv", index=False)

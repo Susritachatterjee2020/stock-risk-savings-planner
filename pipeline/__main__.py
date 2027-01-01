@@ -1,13 +1,13 @@
 import argparse
 
 from . import config
-from .checks import check_all
-from .details import save_details
-from .download import _replace, download, read_raw
-from .features import add_features
-from .macro import build_macro, download_macro
-from .panel import build_panel
-from .universe import get_universe
+from .quality_checks import check_all
+from .company_details import save_details
+from .price_download import _replace, download, read_raw
+from .price_features import add_features
+from .economic_data import build_macro, download_macro
+from .price_table import build_panel
+from .stock_list import get_universe
 
 
 def main() -> int:

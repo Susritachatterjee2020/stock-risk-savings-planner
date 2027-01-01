@@ -56,7 +56,7 @@ def test_zero_income_and_empty_person_do_not_crash():
 def test_impossible_debt_is_explained_in_place_of_the_plan(monkeypatch):
     from dataclasses import replace
 
-    from pipeline import planner as pl
+    from pipeline import savings_planner as pl
     bad = replace(pl.MAYA, debts=[pl.Debt("Credit card", 4000, 0.22, 120)])
     bad.debts[0].min_payment = 50
     monkeypatch.setattr(pl, "PEOPLE", [bad])

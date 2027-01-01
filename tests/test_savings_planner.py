@@ -3,8 +3,8 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from pipeline import planner as pl
-from pipeline.planner import Debt, Goal, Person
+from pipeline import savings_planner as pl
+from pipeline.savings_planner import Debt, Goal, Person
 
 
 def person(**kw):

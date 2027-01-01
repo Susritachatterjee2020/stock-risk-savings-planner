@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import config
-from .checks import trim_illiquid
+from .quality_checks import trim_illiquid
 
 
 def build_panel(frames: dict[str, pd.DataFrame], universe: pd.DataFrame,

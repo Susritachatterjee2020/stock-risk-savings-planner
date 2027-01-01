@@ -8,7 +8,7 @@ from typing import Callable
 import pandas as pd
 
 from . import config
-from .download import _replace
+from .price_download import _replace
 
 DAILY = {"DFF": "fed_funds_rate", "DGS10": "treasury_10y", "DGS2": "treasury_2y"}
 # Unadjusted CPI, because the seasonally adjusted series is revised years later

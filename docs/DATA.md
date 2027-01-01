@@ -63,7 +63,7 @@ The delay stops the data from showing figures before they were published.
 | `prices.parquet` | The combined table with all columns above, without tickers that failed |
 
 ```python
-from pipeline.panel import load_prices
+from pipeline.price_table import load_prices
 prices = load_prices()                       # ends 2024-12-31
 stocks = prices[prices["in_index"]]          # only dates when the stock was in the S&P 500
 ```
@@ -75,12 +75,12 @@ stocks = prices[prices["in_index"]]          # only dates when the stock was in 
 
 ## The model-ready dataset
 
-**Start with [the notebook](../notebooks/01_clean_dataset.ipynb)**, which shows each step with code and a preview. `python -m pipeline.dataset` builds
+**Start with [the notebook](../notebooks/01_dataset_preparation.ipynb)**, which shows each step with code and a preview. `python -m pipeline.monthly_dataset` builds
 `data/model_data.parquet` and `data/model_data.csv`: 54,762 rows, one per stock per month.
 
 - **Kept:** S&P 500 members with a full year of history, on the last trading day of each month.
 - **Inputs (20):** the 7 calculated columns, their rank within the month (`_rank`, 0 to 1), and the
-  6 economic columns. The list is `FEATURES` in `pipeline/dataset.py`.
+  6 economic columns. The list is `FEATURES` in `pipeline/monthly_dataset.py`.
 - **Targets, never inputs:** `target_return` (next month's return), `target_vs_index` (minus SPY),
   `target_rank`, and `beat_index` (1 if it beat SPY). Buying happens one trading day after the
   features are known.

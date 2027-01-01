@@ -16,8 +16,8 @@ turned to what can be done: sorting stocks by risk, and a savings planner that e
 | Did the best-looking risk model survive the final test? | **No.** One stock rose 4,584% in a year and its numbers exploded |
 | Can stocks be sorted by risk? | **Yes.** 68% of those called low risk were in the calmest third, against 33% by chance |
 
-The final test was planned in writing, run once, and reported as it came out: [the plan](FINAL_TEST_PLAN.md) and
-[the result](notebooks/05_final_test.ipynb).
+The pass rule for the final test was set before looking at the data, and the test was run once:
+[the full result](notebooks/05_final_test_results.ipynb).
 
 ![Final test: the linear model's average volatility exploded in summer 2026](docs/images/final_test.png)
 
@@ -47,18 +47,19 @@ short folder such as `C:\code`.
 
 | Notebook | What it shows |
 |---|---|
-| [1. Clean dataset](notebooks/01_clean_dataset.ipynb) | From 1.6 million daily rows to a clean monthly table |
-| [2. First models](notebooks/02_first_models.ipynb) | Logistic regression and LightGBM fail to beat 51% |
+| [1. Dataset preparation](notebooks/01_dataset_preparation.ipynb) | From 1.6 million daily rows to a clean monthly table |
+| [2. Stock picking models](notebooks/02_stock_picking_models.ipynb) | Logistic regression and LightGBM fail to beat 51% |
 | [3. Risk model](notebooks/03_risk_model.ipynb) | Predicting volatility, and how LightGBM memorised COVID |
 | [4. Savings planner](notebooks/04_savings_planner.ipynb) | Budgets, emergency funds, goals and risk levels |
-| [5. Final test](notebooks/05_final_test.ipynb) | The one-time test on 2025-2026, and what went wrong |
+| [5. Final test results](notebooks/05_final_test_results.ipynb) | The one-time test on 2025-2026, and what went wrong |
 
 ## How the test was kept fair
 
 - **No peeking:** economic figures appear only after they were published, and stocks only after they joined the index.
 - **Split by time:** models train on the past and are scored on the future, with a gap in between.
 - **Simple baselines first:** every model is compared with something a person could do by hand.
-- **Every experiment is kept:** see [experiments.csv](experiments.csv) and [experiments_risk.csv](experiments_risk.csv).
+- **Every experiment is kept:** see the [stock picking](results/stock_picking_experiments.csv) and
+  [risk model](results/risk_model_experiments.csv) experiments.
 - **One final test:** the code refuses to run it twice.
 
 The biggest remaining weakness is **survivorship bias**: the stock list is today's S&P 500, so companies that failed are
@@ -72,6 +73,7 @@ missing. [More on the limits](docs/DATA.md#known-limitations).
 | [app.py](app.py) | The local Streamlit app |
 | [pipeline/](pipeline) | The code, listed below |
 | [notebooks/](notebooks) | The five notebooks above, with their results |
+| [results/](results) | Every experiment and the final test scores |
 | [tests/](tests) | 80 automated tests |
 | [docs/DATA.md](docs/DATA.md) | Every column explained, sources, quality rules and limits |
 | [docs/MODELS.md](docs/MODELS.md) | All model results |
@@ -82,17 +84,17 @@ missing. [More on the limits](docs/DATA.md#known-limitations).
 | Script | Job |
 |---|---|
 | [config.py](pipeline/config.py) | Dates, tickers and settings |
-| [universe.py](pipeline/universe.py) | S&P 500 list from Wikipedia |
-| [download.py](pipeline/download.py) | Daily prices from Yahoo Finance, cached |
-| [checks.py](pipeline/checks.py) | Finds bad prices, splits and gaps |
-| [panel.py](pipeline/panel.py) | Combines the stocks that passed, and locks 2025-2026 |
-| [features.py](pipeline/features.py) | Momentum, volatility and drop from peak |
-| [macro.py](pipeline/macro.py) | Interest rates, inflation and unemployment from FRED |
-| [details.py](pipeline/details.py) | Company descriptions and ETF holdings |
-| [dataset.py](pipeline/dataset.py) | The clean monthly table with targets |
+| [stock_list.py](pipeline/stock_list.py) | S&P 500 list from Wikipedia |
+| [price_download.py](pipeline/price_download.py) | Daily prices from Yahoo Finance, cached |
+| [quality_checks.py](pipeline/quality_checks.py) | Finds bad prices, splits and gaps |
+| [price_table.py](pipeline/price_table.py) | Combines the stocks that passed, and locks 2025-2026 |
+| [price_features.py](pipeline/price_features.py) | Momentum, volatility and drop from peak |
+| [economic_data.py](pipeline/economic_data.py) | Interest rates, inflation and unemployment from FRED |
+| [company_details.py](pipeline/company_details.py) | Company descriptions and ETF holdings |
+| [monthly_dataset.py](pipeline/monthly_dataset.py) | The clean monthly table with targets |
 
-**Models and planner:** [models.py](pipeline/models.py), [risk.py](pipeline/risk.py),
-[final_test.py](pipeline/final_test.py) and [planner.py](pipeline/planner.py).
+**Models and planner:** [stock_picking_models.py](pipeline/stock_picking_models.py), [risk_model.py](pipeline/risk_model.py),
+[final_test.py](pipeline/final_test.py) and [savings_planner.py](pipeline/savings_planner.py).
 
 ## Data and credits
 

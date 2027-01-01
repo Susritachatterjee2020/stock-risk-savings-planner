@@ -11,7 +11,7 @@ from typing import Callable
 import pandas as pd
 
 from . import config
-from .download import _replace
+from .price_download import _replace
 
 FIELDS = ["longName", "industry", "city", "state", "country", "fullTimeEmployees",
           "website", "longBusinessSummary"]

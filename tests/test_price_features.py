@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pipeline.features import COLUMNS, add_features
-from pipeline.macro import available_from, build_macro, download_macro
+from pipeline.price_features import COLUMNS, add_features
+from pipeline.economic_data import available_from, build_macro, download_macro
 
 DATES = pd.bdate_range("2012-01-02", periods=600)
 

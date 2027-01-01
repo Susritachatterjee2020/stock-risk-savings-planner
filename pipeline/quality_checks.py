@@ -6,7 +6,7 @@ warning = the ticker is kept, but a person should look
 import numpy as np
 import pandas as pd
 
-from .download import PRICES
+from .price_download import PRICES
 
 MAX_MISSING = 0.01     # share of trading days; above this is an error
 BIG_MOVE = 0.40        # one-day adjusted move worth a look

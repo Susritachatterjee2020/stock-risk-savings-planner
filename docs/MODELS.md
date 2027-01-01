@@ -6,7 +6,7 @@ Every result is reported, including the failures. Settings were fixed before sco
 
 ## First models
 
-[The second notebook](../notebooks/02_first_models.ipynb) trains logistic regression and LightGBM on
+[The second notebook](../notebooks/02_stock_picking_models.ipynb) trains logistic regression and LightGBM on
 2012-2020 and scores them on 2021-2024. **Neither beats the constant answer:**
 
 | Model | Inputs | Accuracy | 95% range |
@@ -17,8 +17,8 @@ Every result is reported, including the failures. Settings were fixed before sco
 | LightGBM | All 20 | 50.9% | 48.7-53.1% |
 | LightGBM | No economic data | 50.9% | 49.1-52.7% |
 
-Settings were fixed before seeing any score. Every experiment is kept in `experiments.csv`.
-Retraining every year from 2016 to 2024 gives the same conclusion. The code is in `pipeline/models.py`.
+Settings were fixed before seeing any score. Every experiment is kept in `results/stock_picking_experiments.csv`.
+Retraining every year from 2016 to 2024 gives the same conclusion. The code is in `pipeline/stock_picking_models.py`.
 
 ## Risk model
 
@@ -38,11 +38,12 @@ split. Error is the average miss in volatility points.
 - LightGBM memorised February 2020 and raised two false alarms in 2022.
 - It cannot foresee shocks such as COVID. Low risk means usually calmer, not safe.
 
-Results are kept in `experiments_risk.csv`, and the code is in `pipeline/risk.py`.
+Results are kept in `results/risk_model_experiments.csv`, and the code is in `pipeline/risk_model.py`.
 
 ## Final test on 2025-2026
 
-The rules were written first, in [FINAL_TEST_PLAN.md](../FINAL_TEST_PLAN.md), and the test was run once.
+The pass rule was set before looking: to hold up, a model had to beat "same as last month" with its whole 95% range
+above zero. The test was run once.
 **The linear risk model does not hold up.**
 
 | Method | Error | Less error than last month's value | 95% range |
@@ -59,6 +60,6 @@ The rules were written first, in [FINAL_TEST_PLAN.md](../FINAL_TEST_PLAN.md), an
 - **What to use:** the two-number formula for a number.
 - 2025-2026 has now been seen, so it can never again give a fair test. A repaired model needs data from 2027 onward.
 
-[The fifth notebook](../notebooks/05_final_test.ipynb) has the full story.
+[The fifth notebook](../notebooks/05_final_test_results.ipynb) has the full story.
 
 ![Stocks predicted to be riskier really were, 2021-2024](images/risk_groups.png)

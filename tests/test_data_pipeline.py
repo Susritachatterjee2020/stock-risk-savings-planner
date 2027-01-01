@@ -4,11 +4,11 @@ import pandas as pd
 import pytest
 
 from pipeline import config
-from pipeline.checks import check_all, check_calendar, check_ticker, trim_illiquid
-from pipeline.details import save_details
-from pipeline.download import clean, download, read_raw
-from pipeline.panel import build_panel, load_prices
-from pipeline.universe import parse_sp500
+from pipeline.quality_checks import check_all, check_calendar, check_ticker, trim_illiquid
+from pipeline.company_details import save_details
+from pipeline.price_download import clean, download, read_raw
+from pipeline.price_table import build_panel, load_prices
+from pipeline.stock_list import parse_sp500
 
 CAL = pd.bdate_range("2024-01-01", periods=300, name="date")
 
