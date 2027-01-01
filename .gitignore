@@ -1,0 +1,7 @@
+data/
+.venv/
+.claude/
+__pycache__/
+.pytest_cache/
+notebooks/*.html
+.ipynb_checkpoints/

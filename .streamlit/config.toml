@@ -1,0 +1,13 @@
+[server]
+address = "localhost"   # only this computer can open the app
+headless = true
+
+[client]
+toolbarMode = "minimal"   # no Deploy button
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"

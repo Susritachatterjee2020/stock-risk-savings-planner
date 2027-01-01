@@ -1,0 +1,105 @@
+{
+ "largest_momentum_in_training": 8.837332273675125,
+ "largest_momentum_in_test": 45.836137342466806,
+ "worst_stock": "SNDK",
+ "worst_stock_share_of_error": 0.7801494474573817,
+ "middle_error": {
+  "Same as last month": 7.644093908044683,
+  "Same as last 3 months": 7.033551785483036,
+  "Two-number formula": 6.111499594861749,
+  "Linear model": 5.8534364598070265
+ },
+ "linear_closer_than_last_month": 0.5943341121495327,
+ "worst_rows": [
+  {
+   "date": "2026-07-31",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 45.836137342466806,
+   "predicted": 2624.1085729771235,
+   "actual": 0.9658216562929798,
+   "miss": 2623.1427513208305
+  },
+  {
+   "date": "2026-06-30",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 34.94867286565066,
+   "predicted": 685.1497828006312,
+   "actual": 1.6221602553537233,
+   "miss": 683.5276225452775
+  },
+  {
+   "date": "2026-05-29",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 26.584497419097374,
+   "predicted": 105.87980181560278,
+   "actual": 1.3945297164488502,
+   "miss": 104.48527209915393
+  },
+  {
+   "date": "2026-08-31",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 22.881069030124262,
+   "predicted": 39.342195858644416,
+   "actual": 0.7506319973283572,
+   "miss": 38.59156386131606
+  },
+  {
+   "date": "2026-02-27",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 10.327393390762897,
+   "predicted": 25.788335129723766,
+   "actual": 1.0488480614104734,
+   "miss": 24.73948706831329
+  },
+  {
+   "date": "2026-04-30",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 18.287797612119853,
+   "predicted": 19.69075731182569,
+   "actual": 0.9953368898339529,
+   "miss": 18.695420421991734
+  },
+  {
+   "date": "2026-03-31",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 11.642025763889798,
+   "predicted": 9.201970085464755,
+   "actual": 0.8571882905553916,
+   "miss": 8.344781794909363
+  },
+  {
+   "date": "2026-09-30",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "momentum_12m": 12.803523798871145,
+   "predicted": 6.8900796134030005,
+   "actual": 0.7727612590601014,
+   "miss": 6.117318354342899
+  },
+  {
+   "date": "2026-03-31",
+   "ticker": "LITE",
+   "name": "Lumentum",
+   "momentum_12m": 11.51597917997056,
+   "predicted": 6.662070214629933,
+   "actual": 0.8866592193709784,
+   "miss": 5.775410995258955
+  },
+  {
+   "date": "2026-07-31",
+   "ticker": "MRNA",
+   "name": "Moderna",
+   "momentum_12m": 1.2550543253206898,
+   "predicted": 0.7124170561395634,
+   "actual": 6.245075885039928,
+   "miss": 5.532658828900365
+  }
+ ]
+}

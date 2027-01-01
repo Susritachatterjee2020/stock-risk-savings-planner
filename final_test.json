@@ -1,0 +1,253 @@
+{
+ "run_on": "2027-01-01",
+ "verdict": "The model does not hold up",
+ "train": [
+  "2012-01-31",
+  "2024-10-31",
+  54762
+ ],
+ "test": [
+  "2025-01-31",
+  "2026-10-30",
+  10272
+ ],
+ "scores": [
+  {
+   "method": "Same as last month",
+   "error": 11.799427516271598,
+   "improvement": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "r2": 0.08914470684739007,
+   "rank_corr": 0.5866648798647335,
+   "bias": -0.5812390526087534
+  },
+  {
+   "method": "Same as last 3 months",
+   "error": 10.490493146563004,
+   "improvement": 0.11093202343109887,
+   "low": -0.013586176045930643,
+   "high": 0.22221747564170885,
+   "r2": 0.27637456790118375,
+   "rank_corr": 0.6783850776280885,
+   "bias": 0.22478043475795875
+  },
+  {
+   "method": "Two-number formula",
+   "error": 9.814725668707835,
+   "improvement": 0.1682032323031628,
+   "low": 0.05280325488548955,
+   "high": 0.28494548454412094,
+   "r2": 0.32790286211004205,
+   "rank_corr": 0.6687026154105614,
+   "bias": -4.78713495630043
+  },
+  {
+   "method": "Linear model",
+   "error": 43.78875385078642,
+   "improvement": -2.7110913890018,
+   "low": -7.807872261022434,
+   "high": 0.09974184024637317,
+   "r2": 0.3044176815711117,
+   "rank_corr": 0.7158630795889793,
+   "bias": 30.157199381169992
+  }
+ ],
+ "linear_vs_formula": {
+  "improvement": -3.4615361986527597,
+  "low": -9.689407611667411,
+  "high": -0.09575272764451392
+ },
+ "error_by_year": {
+  "2025": {
+   "Same as last month": 12.510197052971808,
+   "Same as last 3 months": 11.106060676640354,
+   "Two-number formula": 9.733718885359309,
+   "Linear model": 9.155031027633553
+  },
+  "2026": {
+   "Same as last month": 10.97862065670905,
+   "Same as last 3 months": 9.779626930268522,
+   "Two-number formula": 9.908273464456446,
+   "Linear model": 83.78427391402467
+  }
+ },
+ "risk_groups": {
+  "Low": {
+   "Low": 0.676418958455237,
+   "Medium": 0.26331187829139846,
+   "High": 0.06026916325336454
+  },
+  "Medium": {
+   "Low": 0.27190420560747663,
+   "Medium": 0.48130841121495327,
+   "High": 0.2467873831775701
+  },
+  "High": {
+   "Low": 0.05102040816326531,
+   "Medium": 0.2553935860058309,
+   "High": 0.6935860058309038
+  }
+ },
+ "volatility_by_group": {
+  "Low": 0.226483672520553,
+  "Medium": 0.30312651055382567,
+  "High": 0.45471357898087805
+ },
+ "monthly": {
+  "2025-01-31": {
+   "actual": 0.29237,
+   "Same as last month": 0.28374,
+   "Same as last 3 months": 0.29119,
+   "Two-number formula": 0.25753,
+   "Linear model": 0.25364
+  },
+  "2025-02-28": {
+   "actual": 0.3111,
+   "Same as last month": 0.2975,
+   "Same as last 3 months": 0.27887,
+   "Two-number formula": 0.25491,
+   "Linear model": 0.25993
+  },
+  "2025-03-31": {
+   "actual": 0.55189,
+   "Same as last month": 0.3126,
+   "Same as last 3 months": 0.30138,
+   "Two-number formula": 0.26873,
+   "Linear model": 0.28784
+  },
+  "2025-04-30": {
+   "actual": 0.30075,
+   "Same as last month": 0.55189,
+   "Same as last 3 months": 0.40815,
+   "Two-number formula": 0.35604,
+   "Linear model": 0.36702
+  },
+  "2025-05-30": {
+   "actual": 0.23457,
+   "Same as last month": 0.30231,
+   "Same as last 3 months": 0.40951,
+   "Two-number formula": 0.30764,
+   "Linear model": 0.28883
+  },
+  "2025-06-30": {
+   "actual": 0.28841,
+   "Same as last month": 0.23497,
+   "Same as last 3 months": 0.39094,
+   "Two-number formula": 0.28298,
+   "Linear model": 0.26153
+  },
+  "2025-07-31": {
+   "actual": 0.26881,
+   "Same as last month": 0.28461,
+   "Same as last 3 months": 0.28584,
+   "Two-number formula": 0.25506,
+   "Linear model": 0.24598
+  },
+  "2025-08-29": {
+   "actual": 0.24317,
+   "Same as last month": 0.26891,
+   "Same as last 3 months": 0.27528,
+   "Two-number formula": 0.24702,
+   "Linear model": 0.25211
+  },
+  "2025-09-30": {
+   "actual": 0.30678,
+   "Same as last month": 0.24465,
+   "Same as last 3 months": 0.27684,
+   "Two-number formula": 0.24225,
+   "Linear model": 0.24354
+  },
+  "2025-10-31": {
+   "actual": 0.28854,
+   "Same as last month": 0.30792,
+   "Same as last 3 months": 0.28095,
+   "Two-number formula": 0.25774,
+   "Linear model": 0.27703
+  },
+  "2025-11-28": {
+   "actual": 0.22951,
+   "Same as last month": 0.29557,
+   "Same as last 3 months": 0.28868,
+   "Two-number formula": 0.25866,
+   "Linear model": 0.27012
+  },
+  "2025-12-31": {
+   "actual": 0.31717,
+   "Same as last month": 0.23003,
+   "Same as last 3 months": 0.28335,
+   "Two-number formula": 0.24181,
+   "Linear model": 0.24771
+  },
+  "2026-01-30": {
+   "actual": 0.39529,
+   "Same as last month": 0.3122,
+   "Same as last 3 months": 0.28853,
+   "Two-number formula": 0.26265,
+   "Linear model": 0.26246
+  },
+  "2026-02-27": {
+   "actual": 0.31979,
+   "Same as last month": 0.39538,
+   "Same as last 3 months": 0.32338,
+   "Two-number formula": 0.29318,
+   "Linear model": 0.34082
+  },
+  "2026-03-31": {
+   "actual": 0.34566,
+   "Same as last month": 0.32553,
+   "Same as last 3 months": 0.35305,
+   "Two-number formula": 0.29155,
+   "Linear model": 0.36015
+  },
+  "2026-04-30": {
+   "actual": 0.35045,
+   "Same as last month": 0.3455,
+   "Same as last 3 months": 0.36512,
+   "Two-number formula": 0.30075,
+   "Linear model": 0.3389
+  },
+  "2026-05-29": {
+   "actual": 0.37979,
+   "Same as last month": 0.35804,
+   "Same as last 3 months": 0.34842,
+   "Two-number formula": 0.29578,
+   "Linear model": 0.52041
+  },
+  "2026-06-30": {
+   "actual": 0.383,
+   "Same as last month": 0.3832,
+   "Same as last 3 months": 0.37055,
+   "Two-number formula": 0.30955,
+   "Linear model": 1.76513
+  },
+  "2026-07-31": {
+   "actual": 0.33293,
+   "Same as last month": 0.38132,
+   "Same as last 3 months": 0.3825,
+   "Two-number formula": 0.31405,
+   "Linear model": 5.81546
+  },
+  "2026-08-31": {
+   "actual": 0.29199,
+   "Same as last month": 0.33403,
+   "Same as last 3 months": 0.37564,
+   "Two-number formula": 0.2987,
+   "Linear model": 0.38013
+  },
+  "2026-09-30": {
+   "actual": 0.34036,
+   "Same as last month": 0.29452,
+   "Same as last 3 months": 0.3498,
+   "Two-number formula": 0.28144,
+   "Linear model": 0.32644
+  },
+  "2026-10-30": {
+   "actual": 0.43873,
+   "Same as last month": 0.343,
+   "Same as last 3 months": 0.33575,
+   "Two-number formula": 0.28604,
+   "Linear model": 0.31019
+  }
+ }
+}
